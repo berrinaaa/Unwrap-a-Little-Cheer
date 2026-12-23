@@ -1,0 +1,459 @@
+
+/* ==================================
+   1. COLOR PALETTE & BASIC SETTINGS
+================================== */
+
+:root {
+    --maroon: #4A101C;
+    --burgundy: #741F30;
+    --gold: #D5B477;
+    --ivory: #F4EBDD;
+    --dark: #260910;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: var(--maroon);
+    color: var(--ivory);
+}
+
+
+/* ==================================
+   2. SCENE SETTINGS
+================================== */
+
+.scene {
+    position: absolute;
+    inset: 0;
+
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #742737 0%,
+            #4A101C 65%,
+            #260910 100%
+        );
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+.scene.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* ==================================
+   4. BUTTONS
+================================== */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* ==================================
+   4. PLAYFUL BUTTON (SCENE 1)
+================================== */
+
+#start-button {
+    display: block;
+    margin: 40px auto 0;
+    padding: 16px 40px;
+
+    /* Pojok membulat penuh (pill shape) */
+    border-radius: 50px;
+    border: 1.5px solid var(--gold);
+
+    background: rgba(213, 180, 119, 0.12);
+    color: var(--ivory);
+
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 2px;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+
+    box-shadow: 0 8px 25px rgba(213, 180, 119, 0.2);
+
+    /* Animasi pop-up / membal halus terus-menerus */
+    animation: playfulPop 2.2s ease-in-out infinite;
+    transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efek saat tombol diarahkan kursor (hover) */
+#start-button:hover {
+    animation-play-state: paused; /* Berhenti membal saat di-hover */
+    transform: scale(1.08);
+    background: var(--gold);
+    color: var(--dark);
+    box-shadow: 0 10px 30px rgba(213, 180, 119, 0.5);
+}
+
+/* Efek saat tombol diklik */
+#start-button:active {
+    transform: scale(0.95);
+}
+
+/* Keyframes untuk efek pop-up / bernapas */
+@keyframes playfulPop {
+    0%, 100% {
+        transform: scale(1) translateY(0);
+    }
+    50% {
+        transform: scale(1.06) translateY(-6px);
+        box-shadow: 0 14px 32px rgba(213, 180, 119, 0.4);
+    }
+}
+
+
+/* ==================================
+   SCENE 02 - MAGICAL CHRISTMAS TREE
+================================== */
+
+.tree-content {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+}
+
+.tree-container {
+    position: relative;
+    width: min(92vw, 480px);  /* Sedikit lebih lebar */
+    height: min(70vh, 520px); /* Sedikit lebih tinggi */
+    margin: 10px auto 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CHRISTMAS TREE */
+#tree-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 0 18px rgba(213, 180, 119, 0.25));
+}
+
+/* ==================================
+   MAGICAL TREE LIGHT PARTICLES
+================================== */
+
+.magic-light {
+    position: absolute;
+
+    width: clamp(280px, 35vw, 320px);
+    height: 100%;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%) translateX(-10px);
+
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.light-orb {
+    position: absolute;
+
+    width: var(--size);
+    height: var(--size);
+
+    border-radius: 50%;
+
+    background: #FFF4C4;
+
+    box-shadow:
+        0 0 3px 1px rgba(255, 244, 196, 0.9),
+        0 0 7px 2px rgba(213, 180, 119, 0.65);
+
+    pointer-events: none;
+
+    will-change: transform, opacity;
+}
+
+@media (min-width: 768px) {
+
+    .tree-container {
+        width: min(75vw, 430px);
+    }
+
+}
+
+/* GOLDEN PARTICLES */
+
+.tree-particles {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 4;
+}
+
+#tree-scene .tree-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Eyebrow */
+#tree-scene .eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    transform: translateY(10px);
+
+    color: #D6B477;
+
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+/* Main Heading */
+#tree-scene h2 {
+    font-family: 'Italianno', cursive;
+    font-size: 70px;
+    font-weight: 400;
+    line-height: 0.8;
+    transform: translateY(10px);
+
+    color: #F7EBDD;
+
+    margin: 0 0 28px;
+
+    text-shadow:
+        0 2px 12px rgba(214, 180, 119, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+
+    #tree-scene .eyebrow {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    #tree-scene h2 {
+        font-size: 43px;
+        margin-bottom: 30px;
+    }
+
+}
+
+/* ==================================
+   SCENE 03 - OVERLAY & 3D FLIP CARD
+================================== */
+
+.scene-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+
+    /* Lapisan hitam transparan agar pohon di belakang tetap terlihat */
+    background: rgba(20, 4, 8, 0.72);
+    backdrop-filter: blur(2px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.scene-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Wadah perspektif 3D dan animasi naik dari bawah */
+.card-wrapper {
+    width: min(85vw, 340px);
+    height: min(65vh, 460px);
+    perspective: 1200px; /* Wajib ada untuk efek 3D */
+
+    /* Posisi awal: di bawah layar */
+    transform: translateY(120vh);
+    opacity: 0;
+
+    transition:
+        transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.8s ease;
+}
+
+.scene-overlay.active .card-wrapper {
+    /* Posisi akhir: tepat di tengah */
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Elemen yang berputar */
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.9s cubic-bezier(0.4, 0.2, 0.2, 1);
+    cursor: pointer;
+}
+
+/* Saat diklik, kartu berputar 180 derajat */
+.card-inner.is-flipped {
+    transform: rotateY(180deg);
+}
+
+/* Gaya umum sisi depan & belakang */
+.card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden; /* Menyembunyikan sisi belakang saat menghadap depan */
+    -webkit-backface-visibility: hidden;
+
+    border-radius: 6px;
+    padding: 35px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 1px rgba(213, 180, 119, 0.4);
+}
+
+/* Sisi Depan: Nuansa Maroon & Emas */
+.card-front {
+    background: linear-gradient(145deg, #5C1625 0%, #3A0B15 100%);
+    color: var(--ivory);
+    border: 1px solid var(--gold);
+}
+
+.card-front .eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px; 
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.card-front h3 {
+    font-family: 'Italianno', cursive;
+    font-size: clamp(54px, 12vw, 72px);
+    font-weight: 400;
+    line-height: 0.9;
+    color: var(--ivory);
+    margin: 10px 0 25px;
+    text-shadow: 0 2px 10px rgba(213, 180, 119, 0.25);
+}
+
+/* Sisi Belakang: Nuansa Kertas Ivory / Cream */
+/* Sisi Belakang: Nuansa Kertas Ivory / Cream */
+.card-back {
+    background: var(--ivory);
+    color: var(--dark);
+    transform: rotateY(180deg); /* Awalnya menghadap ke belakang */
+    
+    /* Mengubah posisi agar teks mulai dari atas dan bisa digulir */
+    justify-content: flex-start;
+    align-items: flex-start;
+    text-align: left;
+    gap: 16px;
+
+    /* Mengaktifkan scroll vertikal */
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch; /* Scroll halus di HP */
+    
+    /* Beri padding bawah lebih besar supaya teks terakhir tidak tertutup hint */
+    padding: 32px 26px 52px;
+    border: 1px solid var(--gold);
+}
+
+/* Mempercantik tampilan scrollbar (opsional, agar tidak kaku) */
+.card-back::-webkit-scrollbar {
+    width: 5px;
+}
+
+.card-back::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.card-back::-webkit-scrollbar-thumb {
+    background: rgba(116, 31, 48, 0.35);
+    border-radius: 10px;
+}
+
+.card-back::-webkit-scrollbar-thumb:hover {
+    background: rgba(116, 31, 48, 0.6);
+}
+
+.letter-greeting {
+    font-family: 'Italianno', cursive;
+    font-size: 38px;
+    color: var(--maroon);
+}
+
+.letter-body {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #3a1a22;
+}
+
+.letter-closing {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    color: var(--maroon);
+    align-self: flex-end;
+    text-align: right;
+}
+
+.letter-closing span {
+    font-family: 'Italianno', cursive;
+    font-size: 30px;
+}
+
+/* Petunjuk klik */
+.back-hint {
+    position: static;
+    transform: none;
+    align-self: center;
+    margin-top: 12px;
+    color: var(--burgundy);
+    opacity: 0.6;
+}
+
+.back-hint {
+    color: var(--burgundy);
+    opacity: 0.6;
+}

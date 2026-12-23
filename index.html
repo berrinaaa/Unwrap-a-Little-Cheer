@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Warm Note</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SCENE 1: WELCOME -->
+    <section id="welcome" class="scene active">
+        <button id="start-button">
+            Open Your Gift
+        </button>
+    </section>
+
+    <!-- SCENE 2: CHRISTMAS TREE -->
+        <section id="tree-scene" class="scene">
+
+            <div class="tree-content">
+
+                <p class="eyebrow">A Little Note for You</p>
+
+                <h2>Unwrap the Magic</h2>
+
+                <div class="tree-container">
+                    <!-- Pohon pinus + cahaya spiral digambar di sini -->
+                    <canvas id="tree-canvas"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+    <!-- SCENE 03 - FLIP CARD -->
+    <section id="letter-scene" class="scene-overlay">
+        <div class="card-wrapper" id="card-wrapper">
+            <div class="card-inner" id="card-inner">
+                
+                <!-- SISI DEPAN KARTU -->
+                <div class="card-face card-front">
+                    <p class="eyebrow">SPECIAL FOR YOU</p>
+                    <h3>Merry<br>Christmas</h3>
+                    <p class="tap-hint">Tap to open</p>
+                </div>
+
+                <!-- SISI BELAKANG KARTU -->
+                <div class="card-face card-back">
+                    <p class="letter-greeting">Merry Christmas!</p>
+                    <p class="letter-body">
+                        I just wanted to take a moment to tell you how grateful I am to have you as a friend. This past year has been so much brighter and happier because of all the laughs, chats, and memories we've shared.<br><br>
+                        
+                        Thank you for always being so kind, fun, and supportive. I hope your Christmas is filled with warmth, joy, good food, and well-deserved rest.<br><br>
+                        
+                        May the new year bring you lots of happiness, peace, and everything you've been hoping for. Wishing you the coziest holiday season ever!<br><br></p>
+                    <p class="letter-closing">With love,<br><span>Maisie</span></p>
+                    <p class="tap-hint back-hint">Tap to flip back</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <audio id="bg-music" loop>
+        <source src="assets/audio/christmas.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script src="script.js"></script>
+
+</body>
+</html>
